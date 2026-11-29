@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NKfyShot — Select area</title>
+    <link rel="stylesheet" href="editor/editor.css" />
+  </head>
+  <body>
+    <main class="nk-root" id="root">
+      <img class="nk-capture" id="capture" alt="Captured screen" draggable="false" />
+
+      <div class="nk-dim" data-dim="top"></div>
+      <div class="nk-dim" data-dim="left"></div>
+      <div class="nk-dim" data-dim="right"></div>
+      <div class="nk-dim" data-dim="bottom"></div>
+
+      <div class="nk-center" id="center">
+        <div class="nk-center-mark" aria-hidden="true"></div>
+        <div class="nk-center-title">Select area</div>
+        <div class="nk-center-sub">Drag to capture · Esc to close</div>
+      </div>
+
+      <section class="nk-selection" id="selection" hidden>
+        <div class="nk-move-strip" data-action="move"><span></span><span></span><span></span></div>
+        <canvas class="nk-canvas" id="canvas"></canvas>
+        <div class="nk-handles">
+          <i class="nk-handle" data-handle="nw"></i>
+          <i class="nk-handle" data-handle="n"></i>
+          <i class="nk-handle" data-handle="ne"></i>
+          <i class="nk-handle" data-handle="e"></i>
+          <i class="nk-handle" data-handle="se"></i>
+          <i class="nk-handle" data-handle="s"></i>
+          <i class="nk-handle" data-handle="sw"></i>
+          <i class="nk-handle" data-handle="w"></i>
+        </div>
+      </section>
+
+      <div class="nk-size-badge" id="sizeBadge" hidden></div>
+
+      <div class="nk-zoom nk-glass" id="zoomBar" aria-label="Full-page zoom controls" hidden>
+        <button class="nk-zoom-btn" data-zoom="out" type="button" title="Zoom out" aria-label="Zoom out">−</button>
+        <button class="nk-zoom-value" data-zoom="fit" id="zoomLabel" type="button" title="Fit width" aria-label="Fit width">100%</button>
+        <button class="nk-zoom-btn" data-zoom="in" type="button" title="Zoom in" aria-label="Zoom in">+</button>
+      </div>
+
+      <nav class="nk-tools nk-glass" id="tools" aria-label="Annotation tools" hidden>
+        <button class="nk-btn" data-tool="pen" data-tip="Pen (P)" data-icon="pen"></button>
+        <button class="nk-btn" data-tool="line" data-tip="Line (L)" data-icon="line"></button>
+        <button class="nk-btn" data-tool="arrow" data-tip="Arrow (A)" data-icon="arrow"></button>
+        <button class="nk-btn" data-tool="rect" data-tip="Rectangle (R)" data-icon="rect"></button>
+        <button class="nk-btn" data-tool="highlighter" data-tip="Highlighter (H)" data-icon="highlighter"></button>
+        <button class="nk-btn" data-tool="mark" data-tip="Mark area (M)" data-icon="mark"></button>
+        <button class="nk-btn" data-tool="text" data-tip="Text (T)" data-icon="text"></button>
+        <button class="nk-btn" data-tool="blur" data-tip="Pixelate / blur (B)" data-icon="blur"></button>
+        <div class="nk-sep"></div>
+        <button class="nk-btn" data-tool="color" data-tip="Color" data-icon="palette"></button>
+        <button class="nk-btn" data-tool="width" data-tip="Stroke thickness" data-icon="stroke"></button>
+        <div class="nk-sep"></div>
+        <button class="nk-btn" data-tool="undo" data-tip="Undo (Ctrl+Z)" data-icon="undo"></button>
+        <button class="nk-btn" data-tool="clear" data-tip="Clear annotations" data-icon="trash"></button>
+      </nav>
+
+      <div class="nk-pop nk-color-pop" id="colorPop" hidden>
+        <button class="nk-swatch" data-color="#FFC107" style="background:#FFC107" title="Amber"></button>
+        <button class="nk-swatch" data-color="#FF3B30" style="background:#FF3B30" title="Red"></button>
+        <button class="nk-swatch" data-color="#34C759" style="background:#34C759" title="Green"></button>
+        <button class="nk-swatch" data-color="#007AFF" style="background:#007AFF" title="Blue"></button>
+        <button class="nk-swatch" data-color="#FFFFFF" style="background:#FFFFFF" title="White"></button>
+        <button class="nk-swatch" data-color="#111111" style="background:#111111" title="Black"></button>
+        <input class="nk-color-custom" id="colorInput" type="color" value="#FFC107" title="Custom color" />
+      </div>
+
+      <div class="nk-pop nk-width-pop" id="widthPop" hidden>
+        <button class="nk-width-btn" data-width="2">2px</button>
+        <button class="nk-width-btn" data-width="4">4px</button>
+        <button class="nk-width-btn" data-width="8">8px</button>
+      </div>
+
+      <nav class="nk-actions nk-glass" id="actions" aria-label="Actions" hidden>
+        <button class="nk-action-btn primary" data-action="upload" data-tip="Upload &amp; copy shareable URL" data-icon="upload"><span>Upload</span></button>
+        <button class="nk-action-btn" data-action="copy" data-tip="Copy image to clipboard" data-icon="copy"><span>Copy</span></button>
+        <button class="nk-action-btn" data-action="save" data-tip="Save PNG to device" data-icon="download"><span>Save</span></button>
+        <button class="nk-action-btn" data-action="fullpage" data-tip="Capture the source tab's full page" data-icon="fullpage"><span>Full page</span></button>
+        <div class="nk-sep"></div>
+        <button class="nk-action-btn icon-only" data-action="close" data-tip="Close editor (Esc)" data-icon="close"></button>
+      </nav>
+
+      <input class="nk-text-input" id="textInput" type="text" hidden spellcheck="false" aria-label="Annotation text" />
+      <div class="nk-toast" id="toast" hidden role="status" aria-live="polite"></div>
+
+      <div class="nk-error" id="error" hidden>
+        <div class="nk-error-card">
+          <div class="nk-error-title">Capture unavailable</div>
+          <p id="errorMessage">The capture could not be loaded.</p>
+          <button class="nk-error-btn" id="errorClose">Close</button>
+        </div>
+      </div>
+    </main>
+
+    <script src="shared/icons.js"></script>
+    <script src="shared/annotation-engine.js"></script>
+    <script type="module" src="editor/editor.js"></script>
+  </body>
+</html>

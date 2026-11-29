@@ -1,0 +1,170 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  min-width: 340px;
+  overflow-x: hidden;
+  background: #0c0e13;
+  color: #f3f4f7;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+}
+
+.pp-root {
+  width: 100%;
+  padding: 16px;
+  background: radial-gradient(circle at 20% 0%, #1d2230 0%, #0c0e13 62%);
+}
+
+.pp-header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 15px;
+}
+
+.pp-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: #FFC107;
+  box-shadow: 0 5px 18px rgba(255, 193, 7, 0.28);
+  position: relative;
+  flex: 0 0 auto;
+}
+.pp-mark::before,
+.pp-mark::after {
+  content: "";
+  position: absolute;
+  background: #12141a;
+  border-radius: 2px;
+}
+.pp-mark::before { left: 6px; top: 13px; width: 18px; height: 3px; }
+.pp-mark::after { left: 13px; top: 6px; width: 3px; height: 18px; }
+
+.pp-title {
+  font-size: 15px;
+  font-weight: 780;
+  letter-spacing: -0.01em;
+}
+.pp-subtitle {
+  margin-top: 2px;
+  color: #9ba3b1;
+  font-size: 11px;
+  font-weight: 550;
+}
+
+.pp-options {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+
+.pp-card {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 66px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 13px;
+  background: rgba(22, 25, 33, 0.92);
+  color: #f3f4f7;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.1s ease;
+}
+.pp-card:hover {
+  border-color: rgba(255, 193, 7, 0.55);
+  background: rgba(30, 34, 44, 0.96);
+}
+.pp-card:active { transform: scale(0.985); }
+.pp-card:disabled { opacity: 0.55; cursor: default; transform: none; }
+.pp-card:focus-visible { outline: 2px solid #FFC107; outline-offset: 2px; }
+
+.pp-card-accent {
+  border-color: rgba(255, 193, 7, 0.45);
+  background: linear-gradient(135deg, rgba(255, 193, 7, 0.14), rgba(22, 25, 33, 0.95) 62%);
+}
+.pp-icon {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #FFC107;
+}
+.pp-icon svg { width: 21px; height: 21px; }
+
+.pp-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.pp-copy strong {
+  font-size: 13px;
+  font-weight: 720;
+}
+.pp-copy small {
+  color: #9ba3b1;
+  font-size: 10.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+kbd {
+  flex: 0 0 auto;
+  padding: 4px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.3);
+  color: #c7ccd6;
+  font-family: inherit;
+  font-size: 9.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pp-status {
+  margin-top: 12px;
+  padding: 9px 10px;
+  border: 1px solid rgba(255, 193, 7, 0.28);
+  border-radius: 10px;
+  background: rgba(255, 193, 7, 0.08);
+  color: #ffd970;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.pp-status.error {
+  border-color: rgba(255, 59, 48, 0.35);
+  background: rgba(255, 59, 48, 0.1);
+  color: #ff8b84;
+}
+
+.pp-hint {
+  margin-top: 11px;
+  color: #6f7785;
+  font-size: 10px;
+  text-align: center;
+}
+.pp-hint a {
+  color: inherit;
+  text-decoration: none;
+}
+.pp-hint a:hover,
+.pp-hint a:focus-visible {
+  color: #9aa3b2;
+  text-decoration: underline;
+}
