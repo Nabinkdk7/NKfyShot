@@ -1,4 +1,4 @@
-# NKfyShot
+# NKfyShot — Area & Full-Page Screen Capture for Chrome
 
 A dependency-free Manifest V3 screenshot tool built around a dedicated editor
 tab, the same architecture used by Lightshot: capture first, then edit in
@@ -11,7 +11,7 @@ setup screen and no key to enter.
 
 1. Open `chrome://extensions`.
 2. Enable **Developer mode**.
-3. Click **Load unpacked** and select this `nkfyshot` folder.
+3. Click **Load unpacked** and select this folder (the repository root).
 4. If updating an existing install, click **Reload** on the extension card.
 5. Click the NKfyShot icon to choose a mode, or use a keyboard shortcut.
 
