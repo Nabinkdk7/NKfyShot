@@ -1,4 +1,4 @@
-# NKfyShot — Area & Full-Page Screen Capture for Chrome
+﻿# NKfyShot â€” Area & Full-Page Screen Capture for Chrome
 
 A dependency-free Manifest V3 screenshot tool built around a dedicated editor
 tab, the same architecture used by Lightshot: capture first, then edit in
@@ -7,14 +7,23 @@ tab, the same architecture used by Lightshot: capture first, then edit in
 Uploads work out of the box through ImgBB with a built-in API key. There is no
 setup screen and no key to enter.
 
-## Load in Chrome
+## Download
 
-1. Open `chrome://extensions`.
-2. Enable **Developer mode**.
-3. Click **Load unpacked** and select this folder (the repository root).
-4. If updating an existing install, click **Reload** on the extension card.
-5. Click the NKfyShot icon to choose a mode, or use a keyboard shortcut.
+This repository ships only the packaged extension:
 
+- **`NKfyShot.zip`** â€” the complete, installable extension package.
+
+## Install in Chrome
+
+1. Download `NKfyShot.zip` from this repository.
+2. Extract the zip to a folder you can keep (for example `NKfyShot`).
+3. Open `chrome://extensions`.
+4. Enable **Developer mode** (top-right toggle).
+5. Click **Load unpacked** and select the extracted folder that contains
+   `manifest.json`.
+6. If you are updating an existing install, click **Reload** on the extension
+   card instead.
+7. Click the NKfyShot icon to choose a mode, or use a keyboard shortcut.
 ## How it works
 
 1. Choose **Select Area** or **Capture Full Page** in the popup (or use the
@@ -56,27 +65,27 @@ scroll helper is injected for scrolling captures.
 
 ## Editor workflow
 
-- **Select area** — drag anywhere. The captured screen is dimmed with
+- **Select area** â€” drag anywhere. The captured screen is dimmed with
   `rgba(0, 0, 0, 0.55)`, the crosshair tracks the pointer, and the chosen area
-  is fully bright. A live `W × H` badge follows the selection.
-- **Adjust** — drag the eight edge/corner handles to resize, use the dotted top
+  is fully bright. A live `W Ã— H` badge follows the selection.
+- **Adjust** â€” drag the eight edge/corner handles to resize, use the dotted top
   grip (or `Alt`+drag inside) to move, and press `Esc` to close.
-- **Annotate** — the vertical toolbar is placed collision-free outside the
+- **Annotate** â€” the vertical toolbar is placed collision-free outside the
   crop (preferably right), flipping/shifting inward near viewport edges while
   keeping a 12 px gap from the selection and clear of all resize handles. On
   short crops it is capped above the action bar and scrolls with a slim custom
   scrollbar, so every tool stays reachable. Tools: pen, line, arrow, rectangle, highlighter, translucent mark area, text,
   pixelate/soft blur (`Alt`+drag), color presets + custom color, stroke size
   (2/4/8 px), undo and clear.
-- **Act** — the bottom toolbar offers **Upload**, **Copy**, **Save** and
+- **Act** â€” the bottom toolbar offers **Upload**, **Copy**, **Save** and
   **Close** (X). It is placed below the crop (or above near the bottom edge)
   and is guaranteed never to overlap the annotation toolbar. Both toolbars
   use a crisp dark glass style with a `#FFC107` accent on **Upload**.
 
 | Shortcut | Action |
 | --- | --- |
-| `Alt+S` | Select Area → capture + open editor |
-| `Alt+Shift+S` | Capture Full Page → scroll, stitch + open editor |
+| `Alt+S` | Select Area â†’ capture + open editor |
+| `Alt+Shift+S` | Capture Full Page â†’ scroll, stitch + open editor |
 | `Esc` | Close the editor tab |
 | `Ctrl+Z` | Undo last annotation |
 | `P` `L` `A` `R` `H` `M` `T` `B` | Pen, Line, Arrow, Rect, Highlighter, Mark, Text, Blur |
@@ -200,7 +209,6 @@ background/
   upload.js                     built-in ImgBB uploader, timestamped filenames
 icons/
   icon16.png / icon48.png / icon128.png
-  generate-icons.ps1            optional icon regeneration (Windows)
 ```
 
 No npm install, no build step, no external libraries, no API setup, and no
